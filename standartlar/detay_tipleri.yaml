@@ -1,0 +1,28 @@
+# Detay tipi sözlüğü: başlıkta geçen sözcük -> tip. Sıra önceliktir (ilk eşleşen kazanır).
+# Sözcükler Türkçe harfsiz ve küçük yazılır; başlık da aynı biçime çevrilip aranır (sözcük başı eşleşmesi).
+# durum: taslak — Onay Listesi'ndeki "Detay Tipleri" sayfasında çizimci onaylayınca kesinleşir.
+durum: taslak
+tipler:
+  - {tip: mahya,        sozcukler: [mahya]}
+  - {tip: dere,         sozcukler: [dere, vadi]}
+  - {tip: oluk,         sozcukler: [oluk, yagmur inis, sifonik, suzgec]}
+  - {tip: sacak,        sozcukler: [sacak]}
+  - {tip: parapet,      sozcukler: [parapet]}
+  - {tip: harpusta,     sozcukler: [harpusta]}
+  - {tip: damlalik,     sozcukler: [damlalik]}
+  - {tip: isiklik,      sozcukler: [isiklik, polikarbon, aydinlatma feneri, skylight]}
+  - {tip: kalkan,       sozcukler: [kalkan, yan kapama, alin]}
+  - {tip: etek,         sozcukler: [etek, subasman, alt bitis, baslangic, su basman]}
+  - {tip: kose,         sozcukler: [kose]}
+  - {tip: kapi_pencere, sozcukler: [kapi, pencere, dograma, sove, lento, denizlik, panjur, menfez]}
+  - {tip: cati_gecisi,  sozcukler: [baca, boru gecis, rooftop, kanal, kaide, ankraj, yasam hatti, cikis kapagi]}
+  - {tip: duvar_dibi,   sozcukler: [duvar dibi, duvar birlesim, duvar bitis, perde bitis]}
+  - {tip: dilatasyon,   sozcukler: [dilatasyon, derz]}
+  - {tip: membran,      sozcukler: [membran, pvc, tpo, bitum]}
+  - {tip: kenet,        sozcukler: [kenet, klips, standing]}
+  - {tip: sinus_trapez, sozcukler: [sinus, trapez]}
+  - {tip: panel,        sozcukler: [panel]}
+  - {tip: asik_kusak,   sozcukler: [asik, kusak, tali celik, omega]}
+  - {tip: aksesuar,     sozcukler: [aksesuar, flasing, kapama]}
+  - {tip: birlesim,     sozcukler: [birlesim, ek yeri, bini, bitis]}
+  - {tip: genel,        sozcukler: [nokta detay, tip detay, sistem detay, prensip]}

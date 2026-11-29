@@ -1,0 +1,9 @@
+# UYDURMA örnek gizlilik kuralları. Bir kaynağın içeriğinden modele neyin gösterilebileceğini belirler.
+# Sınıflar: yasak (yalnız sayılar) · veri (metin / ölçü içeriği) · acik (içerik + görsel).
+# Desen, kaynağın tam yolunda aranır (küçük harf, Türkçe harfsiz karşılaştırma). İlk eşleşen kazanır.
+varsayilan: yasak
+kurallar:
+  - {desen: 'testler\fixture', sinif: acik} # depodaki yapay test çizimleri
+  - {desen: 'OrnekCizim\is\_fixture', sinif: acik}            # testlerin çalışma kopyaları
+  - {desen: 'ornek_acik_proje', sinif: acik}
+  - {desen: 'ornek_veri_proje', sinif: veri}

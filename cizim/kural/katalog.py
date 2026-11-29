@@ -1,0 +1,46 @@
+"""Genel kuralların adı, neden önemli olduğu ve nasıl düzeltileceği (rapor ve öneri metni için)."""
+
+KATALOG = {
+    "OLC-001": ("Elle yazılmış ölçü gerçek ölçüyle uyuşmuyor",
+                "Çizgi değişse de yazı aynı kalır; üretime yanlış ölçü gider.",
+                "Ölçüyü seçip Properties > Text override alanını boşaltın ya da geometriyi yazılan değere getirin."),
+    "OLC-002": ("Ölçü değeri yerine metin yazılmış / gizlenmiş",
+                "Ölçü geometriyi göstermez; bilinçli değilse yanıltır.",
+                "Bilinçliyse bırakın; değilse Text override alanını boşaltın."),
+    "OLC-003": ("Patlatılmış ölçü",
+                "Ölçü artık yazı + çizgidir; geometri değişince güncellenmez, ölçek/stil değişikliğini izlemez.",
+                "Parçaları silip ölçüyü yeniden verin (DIMLINEAR / DIMALIGNED)."),
+    "KAT-001": ("Varlık '0' katmanında",
+                "0 katmanı blok tanımları içindir; çıktı kalemi ve görünürlük denetlenemez.",
+                "Varlığı ilgili ORN katmanına taşıyın."),
+    "KAT-002": ("Varlık 'Defpoints' katmanında",
+                "Defpoints katmanı çıktıda basılmaz; varlık kâğıtta görünmez.",
+                "Varlığı basılan bir katmana taşıyın."),
+    "KAT-003": ("Adlandırılmamış katman kullanılıyor",
+                "Layer1 gibi adlar içeriği anlatmaz; standart dışıdır.",
+                "Katmanı yeniden adlandırın ya da varlıkları standart katmana taşıyın."),
+    "GEO-001": ("Kapanmamış polyline",
+                "Alan, tarama ve açınım hesabı kapalı kontur ister.",
+                "PEDIT > Close ya da uç noktayı ilk noktaya yakalayın."),
+    "GEO-002": ("Üst üste özdeş varlıklar",
+                "Metraj ve seçim sayıları şişer, çizgi kalın basılır.",
+                "OVERKILL komutunu çalıştırın."),
+    "GEO-003": ("Çizim alanından çok uzakta varlık",
+                "ZOOM EXTENTS ve sığdırılmış çıktı küçülür; koordinat hassasiyeti düşer.",
+                "Varlık gereksizse silin, gerekliyse çizim alanına taşıyın."),
+    "GEO-004": ("Sıfır uzunlukta çizgi", "Görünmez ama yakalama ve seçimde sorun çıkarır.", "Silin (OVERKILL / PURGE)."),
+    "GEN-001": ("Çizim birimi tanımsız",
+                "Blok ve xref eklerken otomatik ölçekleme yanlış çalışır.",
+                "UNITS > Insertion scale değerini (mm) ayarlayın."),
+    "GEN-002": ("Çizim dosyası onarım gerektiriyor",
+                "Dosya hasarlı; bir gün hiç açılmayabilir ve başkasına gönderildiğinde hata verir.",
+                "AutoCAD'de RECOVER ile açıp AUDIT çalıştırın, sonra yeni adla kaydedin."),
+    "YAZ-001": ("Yazı fontu eksik",
+                "Yazılar başka fontla görünür; Türkçe karakterler bozulabilir, yazı boyu kayar.",
+                "Fontu Fonts klasörüne ekleyin ya da stili mevcut bir fonta çevirin."),
+    "XRF-001": ("Xref bulunamıyor", "Altlık görünmez; çıktı eksik çıkar.", "Xref yolunu düzeltin ya da göreli yol kullanın."),
+}
+
+
+def bilgi(kural_id):
+    return KATALOG.get(kural_id, (kural_id, "", ""))

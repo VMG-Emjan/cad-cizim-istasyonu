@@ -1,0 +1,40 @@
+# ortam / gizli / yerel yapılandırma
+.env
+.env.*
+!.env.example
+.mcp.json
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# veri, önbellek, çıktı, çalışma klasörleri
+veri/*
+!veri/gizlilik.yaml
+onbellek/
+cikti/
+_calisma/
+dagitim/
+standartlar/onayli.yaml
+standartlar/bloklar/
+*.dwt
+*.db
+*.sqlite
+*.sqlite3
+*.jsonl
+*.pkl
+*.log
+
+# çizim ve belge dosyaları
+*.dwg
+*.dxf
+*.bak
+*.dwl
+*.dwl2
+*.pdf
+*.xlsx
+*.png

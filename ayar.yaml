@@ -1,0 +1,19 @@
+# Çizim İstasyonu ayarları. Bilgisayara göre değişenler burada; kod içinde yol sabiti yok.
+calisma_koku: 'C:\OrnekCizim\is'          # ASCII olmalı: .scr dosyaları bu yolu içerir
+acad_konsol: 'C:\Program Files\Autodesk\AutoCAD 2022\accoreconsole.exe'
+acad_progid: 'AutoCAD.Application.24'    # canlı oturum (F9); sürüme göre değişir
+acad_dil: 'en-US'
+
+sunucu: '\\<SUNUCU_IP>'
+izinli_paylasimlar: [paylasim_1, paylasim_2, paylasim_3, paylasim_4, paylasim_5]
+yasak_paylasimlar: [yasak_1, yasak_2]
+
+zaman_asimi:
+  taban_sn: 120
+  mb_basina_sn: 6
+  tavan_sn: 1200
+
+dxf_surum: '2018'
+
+# Toplu çıkarımda dosya boyutu sınırı (MB). Büyütmek süreyi çok uzatır (ölçülen: toplam ~17 MB DWG/dk).
+toplu_azami_mb: {guncel: 6, rev: 4, gelen: 3}

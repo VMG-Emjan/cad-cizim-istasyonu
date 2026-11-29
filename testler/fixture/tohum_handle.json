@@ -1,0 +1,17 @@
+{
+ "temiz_cizgi": "232",
+ "temiz_olcu": "234",
+ "olcu_sayisal_override": "245",
+ "olcu_ek_override": "254",
+ "patlamis_olcu_parcasi": "277",
+ "olcu_dimlfac": "27B",
+ "sifir_katman": "289",
+ "standart_disi_katman": "28A",
+ "kopya_1": "28B",
+ "kopya_2": "28C",
+ "kapanmamis_polyline": "28D",
+ "kapali_polyline": "28E",
+ "uzak_geometri": "28F",
+ "baslik": "290",
+ "malzeme_notu": "291"
+}
