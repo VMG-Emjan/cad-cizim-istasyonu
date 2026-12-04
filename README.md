@@ -1,45 +1,45 @@
 # Çizim İstasyonu
 
-AutoCAD çizimlerini (DWG) **yerel kopya** üzerinde okuyan, çizim standartlarına göre denetleyen ve bulguları işaretleyen araç seti.
-Kaynak dosyalara ve ağ paylaşımına hiçbir zaman yazmaz.
+A toolkit that reads AutoCAD drawings (DWG) from a **local copy**, checks them against drafting standards and marks up the findings.
+It never writes to the source files or to the network share.
 
-## Ne yapar
+## What it does
 
-- **Çıkarım:** DWG → DXF (AutoCAD `accoreconsole`) → normalize JSON (katman, yazı, ölçü, blok, geometri); önbellekli.
-- **Denetim:** genel kurallar (elle yazılmış / patlatılmış ölçü, `0` / `Defpoints` katmanı, kapanmamış polyline, üst üste varlık,
-  uzak geometri, eksik font, xref …) ve onaylı şirket kuralları; rapor (HTML / XLSX) ve işaret çizimi üretir.
-- **Madencilik:** geçmiş çizimlerden projeler arası tekrar eden kalıpları (katman adları, not şablonları, sabit ölçüler) toplar ve
-  çizimcinin karar vereceği bir **Onay Listesi** (XLSX) üretir; onaylanan satırlar kurala dönüşür.
-- **Envanter ve karşılaştırma:** proje klasörlerindeki DWG dökümü, revizyon soyları, gelen (müşteri) ↔ kendi çizim karşılaştırması.
-- **Kütüphane:** onaylı tanımlardan şablon çizim (`.dwt`), detay bloğu ve pafta üretimi.
-- **Canlı oturum:** açık AutoCAD oturumunda (COM) yalnız öneri / işaret katmanlarına çizen bir MCP sunucusu.
-- **Güvenlik:** sunucu yalnız okunur, yazma yalnız izinli yerel köklere; gizlilik sınıfına göre modele gösterilen içerik sınırlanır.
+- **Extraction:** DWG → DXF (AutoCAD `accoreconsole`) → normalized JSON (layers, text, dimensions, blocks, geometry); cached.
+- **Checking:** general rules (manually typed / exploded dimensions, `0` / `Defpoints` layer, unclosed polylines, overlapping entities,
+  distant geometry, missing fonts, xrefs …) and approved company rules; produces a report (HTML / XLSX) and a markup drawing.
+- **Mining:** collects patterns that repeat across projects in past drawings (layer names, note templates, fixed dimensions) and
+  produces an **Approval List** (Onay Listesi, XLSX) for the drafter to decide on; approved rows become rules.
+- **Inventory and comparison:** DWG listing of project folders, revision lineages, incoming (client) ↔ in-house drawing comparison.
+- **Library:** generates template drawings (`.dwt`), detail blocks and drawing sheets (pafta) from approved definitions.
+- **Live session:** an MCP server that draws only on suggestion / markup layers in an open AutoCAD session (COM).
+- **Security:** the server is read-only, writes go only to permitted local roots; content shown to the model is limited by confidentiality class.
 
-## Teknolojiler
+## Technologies
 
 - Python 3.10+, ezdxf, PyYAML, openpyxl, PyMuPDF
 - pywin32 (AutoCAD COM), MCP Python SDK
-- AutoCAD Core Console (çıkarım ve çıktı için)
+- AutoCAD Core Console (for extraction and output)
 
-## Kurulum
+## Installation
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\kur.ps1
 ```
 
-ya da elle:
+or manually:
 
 ```bash
 python -m pip install -r requirements.txt
 python -X utf8 -m cizim kontrol <cizim.dwg>
 ```
 
-Yapılandırma `ayar.yaml` içindedir (çalışma klasörü, AutoCAD yolu, `<SUNUCU_IP>` ve izinli paylaşımlar);
-`CIZIM_AYAR` ortam değişkeni başka bir ayar dosyası gösterebilir. Gizlilik kuralları `veri/gizlilik.yaml` dosyasındadır.
+Configuration lives in `ayar.yaml` (working folder, AutoCAD path, `<SUNUCU_IP>` and permitted shares);
+the `CIZIM_AYAR` environment variable can point to a different settings file. Confidentiality rules are in `veri/gizlilik.yaml`.
 
-Testler (AutoCAD gerektirmeyenler): `python -X utf8 -m unittest testler.test_cekirdek testler.test_canli`
+Tests (those that do not require AutoCAD): `python -X utf8 -m unittest testler.test_cekirdek testler.test_canli`
 
-## Veri
+## Data
 
-Depo **örnek verilerle çalışır**: testler ezdxf ile üretilen küçük yapay çizimler kullanır; ayar ve gizlilik dosyalarındaki
-sunucu, paylaşım ve yol değerleri yer tutucudur. Gerçek çizim, proje ya da kişi verisi içermez.
+The repository **runs on sample data**: the tests use small synthetic drawings generated with ezdxf; the server, share and path
+values in the settings and confidentiality files are placeholders. It contains no real drawing, project or personal data.
