@@ -1,5 +1,7 @@
 # Çizim İstasyonu
 
+> 🇹🇷 **Türkçe sürüm:** Bu projenin Türkçe belgeli hâli [Releases → Türkçe sürüm](https://github.com/VMG-Emjan/cad-cizim-istasyonu/releases/tag/turkce) altında. *(A Turkish-language edition is available under Releases.)*
+
 A toolkit that reads AutoCAD drawings (DWG) from a **local copy**, checks them against drafting standards and marks up the findings.
 It never writes to the source files or to the network share.
 
