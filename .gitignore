@@ -3,7 +3,8 @@
 .env.*
 !.env.example
 .mcp.json
-.claude/
+.claude/*
+!.claude/hooks/
 
 # Python
 __pycache__/

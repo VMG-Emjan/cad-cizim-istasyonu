@@ -48,11 +48,11 @@ Run on a fresh clone of this repository (Windows, Python 3.12, without AutoCAD):
 | Module | Ran | Passed | Skipped | Failed / error |
 |---|---|---|---|---|
 | `test_canli` | 27 | 12 | 15 | 0 |
-| `test_cekirdek` | 26 | 14 | 6 | 6 |
-| `test_hook` | 4 | 0 | 4 | 0 |
+| `test_cekirdek` | 26 | 19 | 6 | 1 |
+| `test_hook` | 4 | 4 | 0 | 0 |
 
-The six `test_cekirdek` failures come from files that are not in the repository: `standartlar/genel.yaml` and
-`standartlar/detay_tipleri.yaml` (detail types), and the working folder `C:\OrnekCizim\is` from `ayar.yaml`, which `kur.ps1`
-creates. See [Known limitations](../README.md#known-limitations).
+Skipped tests need AutoCAD (Core Console or a live COM session). The one error is
+`test_konsol_yalniz_calisma_kokunde`: it needs the working folder `C:\OrnekCizim\is` from `ayar.yaml`,
+which `kur.ps1` creates. Run `kur.ps1` first and it passes.
 
 [← Back to README](../README.md)

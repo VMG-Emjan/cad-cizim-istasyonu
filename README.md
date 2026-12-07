@@ -142,9 +142,8 @@ whether the model sees counts, content or images, and every disclosure is logged
 
 - Windows only: it needs AutoCAD Core Console for extraction and pywin32 / COM for the live session.
 - `kontrol_calistir` checks the last **saved** version of the open drawing, not unsaved edits.
-- On a fresh clone some files referenced by the code are not in the repository: the `cizim/rapor` package (report and
-  markup), `standartlar/genel.yaml`, `standartlar/detay_tipleri.yaml` and `.claude/hooks/kaynak_koruma.py`. Until they
-  are added, `cizim kontrol` stops with `ModuleNotFoundError` and 6 tests in `test_cekirdek` fail. [Details →](docs/testing.md#result-on-a-fresh-clone)
+- Without AutoCAD, the tests that call the Core Console are skipped, and one safety test needs the working folder
+  `C:\OrnekCizim\is` that `kur.ps1` creates. [Details →](docs/testing.md#result-on-a-fresh-clone)
 - `kur.ps1` has not been tried on another computer yet; if the AutoCAD version differs, fix `acad_konsol` and
   `acad_progid` in `ayar.yaml`.
 
@@ -156,4 +155,4 @@ whether the model sees counts, content or images, and every disclosure is logged
 | [Installation](docs/installation.md) | Technologies, install script, manual install, configuration, tests |
 | [Safety model](docs/safety.md) | Every rule, where the code enforces it and which test proves it; sample data |
 | [Reference](docs/reference.md) | Commands, output folders, rule catalog, MCP tools, `ayar.yaml` keys |
-| [Testing](docs/testing.md) | Test modules, the seeded-error drawing, result on a fresh clone |
+| [Testing](docs/testing.md) | Test modules, the seeded-error drawing, results without AutoCAD |
