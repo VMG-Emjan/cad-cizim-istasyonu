@@ -26,6 +26,10 @@ Learns your company rules from past drawings, but only the ones the drafter appr
 
 <sub>One request, AutoCAD's own engine underneath, the original drawing left alone.</sub>
 
+<img src="docs/assets/readme/screen-report.jpg" alt="The generated rapor.html for the seeded test drawing tohum.dwg: 7 findings (1 error, 5 warnings, 1 info), an overview of the drawing with red revision clouds labelled H-001 to H-006, and the rule summary table." width="1000" />
+
+<sub>Real screen: the <code>rapor.html</code> that <code>cizim kontrol</code> generated for the repository's seeded test drawing (<code>testler/fixture_uret.py</code>, AutoCAD Core Console, no GUI). Top of the page, dark theme.</sub>
+
 </div>
 
 ## What Çizim İstasyonu does
@@ -77,6 +81,14 @@ settings file). Confidentiality rules are in `veri/gizlilik.yaml`. Details: [ins
 
 <sub>From the repository's own test drawing (<code>testler/fixture_uret.py</code>) and the findings <code>TohumTesti</code> expects.</sub>
 
+<img src="docs/assets/readme/screen-check-cli.jpg" alt="Terminal output of cizim kontrol on tohum.dwg: 7 findings, H-001 OLC-001 typed-over dimension 150 vs real 100 on handle 245, through H-007 KAT-003 unnamed layer Layer1." width="800" />
+
+<sub>Real output of <code>python -X utf8 -m cizim kontrol testler/fixture/tohum.dwg</code>: the seven expected findings, each tied to its entity handle.</sub>
+
+<img src="docs/assets/readme/screen-findings-xlsx.jpg" alt="The bulgular.xlsx sheets Bulgular and Özet: one row per finding with severity, rule, layer, handle, coordinates, written and expected value and a suggested fix, plus a per-rule count summary." width="800" />
+
+<sub>The <code>bulgular.xlsx</code> from the same run, rendered as an HTML table (cell values only, Excel formatting not shown).</sub>
+
 > *"Check this drawing and mark what is wrong."*
 
 ```
@@ -94,6 +106,10 @@ that the source file's size and modification time do not change. Output: `rapor.
 
 <sub>The mining → Approval List → rule chain from <code>OnayTesti.test_zincir</code> (synthetic drawings).</sub>
 
+<img src="docs/assets/readme/screen-approval-tests.jpg" alt="Terminal output: 10 tests of OnayTesti and TohumTesti, including test_zincir and test_madencilik_esigi_dusurulemez, all ok in 40 seconds." width="800" />
+
+<sub>Real output of <code>python -X utf8 -m unittest -v testler.test_cekirdek.OnayTesti testler.test_cekirdek.TohumTesti</code> (AutoCAD Core Console, synthetic drawings): 10 tests, OK.</sub>
+
 ```
 python -X utf8 -m cizim maden --onay
 python -X utf8 -m cizim onay "<filled Approval List>.xlsx"
@@ -106,6 +122,10 @@ three projects is never shown to the model, even if a lower threshold is asked f
 ### Work in the open AutoCAD drawing
 
 <img src="docs/assets/readme/live.svg" alt="The cizim-canli MCP server's tools: durum, kontrol_calistir, bulgu_isaretle, yakinlastir, oneri_ciz, blok_ekle, geri_al, ai_temizle. It writes only to the _AI-HATA and _AI-ONERI layers, one undo group per call, never saves, and returns counts only for confidential drawings." width="800" />
+
+<img src="docs/assets/readme/screen-live-tests.jpg" alt="Terminal output of the HizliTest suite of test_canli: 12 tests pass and 1 is skipped because .mcp.json is not generated on this machine." width="800" />
+
+<sub>Real output of <code>python -X utf8 -m unittest -v testler.test_canli.HizliTest</code>: the MCP server's safety tests against a fake AutoCAD document (12 ok, 1 skipped without <code>.mcp.json</code>). No screenshot of a live AutoCAD session: this round used no desktop GUI.</sub>
 
 > *"Check the drawing I have open and put clouds on the findings."*
 
